@@ -1,0 +1,32 @@
+backend:
+  name: git-gateway
+  branch: main
+
+publish_mode: editorial_workflow
+
+media_folder: "images/uploads"
+public_folder: "/images/uploads"
+
+site_url: https://haveagooddeal.netlify.app
+display_url: https://haveagooddeal.netlify.app
+logo_url: /favicon.ico
+
+collections:
+  - name: "products"
+    label: "สินค้า"
+    folder: "."
+    create: true
+    slug: "{{slug}}"
+    extension: "json"
+    format: "json"
+    filename: "products"
+    summary: "{{fields.name}} — ฿{{fields.price}}"
+    fields:
+      - {label: "ID สินค้า", name: "id", widget: "number"}
+      - {label: "ชื่อสินค้า", name: "name", widget: "string"}
+      - {label: "ราคา (บาท)", name: "price", widget: "number", value_type: "int", min: 0}
+      - {label: "สถานะ", name: "status", widget: "select", options: ["available", "sold", "reserved"]}
+      - {label: "เกม", name: "game", widget: "select", options: ["Pokemon", "One Piece", "Yu-Gi-Oh", "อื่นๆ"]}
+      - {label: "เกรด/คอนดิชั่น", name: "grade", widget: "string", required: false}
+      - {label: "รายละเอียด", name: "description", widget: "text", required: false}
+      - {label: "รูปภาพ", name: "image", widget: "image", allow_multiple: false}
