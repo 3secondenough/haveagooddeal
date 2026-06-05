@@ -1,0 +1,78 @@
+{
+  "_comment": "📦 Product List — Edit this file to add/update/remove products. Reload the site to see changes.",
+  "_schema": "Each product needs: id (unique number), name, set, price, badge, badgeClass, image (URL or empty), emoji, status",
+  "products": [
+    {
+      "id": 1,
+      "name": "Charizard ex",
+      "set": "PSA 10 • 151 JP",
+      "price": 8500,
+      "badge": "Self",
+      "badgeClass": "orange",
+      "image": "",
+      "emoji": "🃏",
+      "status": "in-stock",
+      "fbPostUrl": ""
+    },
+    {
+      "id": 2,
+      "name": "Luffy Alt Art",
+      "set": "PSA 9 • OP-05",
+      "price": 3200,
+      "badge": "Consign",
+      "badgeClass": "green",
+      "image": "",
+      "emoji": "🏴‍☠️",
+      "status": "in-stock",
+      "fbPostUrl": ""
+    },
+    {
+      "id": 3,
+      "name": "Pikachu VMAX",
+      "set": "Rainbow • S8a",
+      "price": 2800,
+      "badge": "Self",
+      "badgeClass": "orange",
+      "image": "",
+      "emoji": "⚡",
+      "status": "in-stock",
+      "fbPostUrl": ""
+    },
+    {
+      "id": 4,
+      "name": "Luffy Gear 5 SP",
+      "set": "PSA 10 • OP-07",
+      "price": 5500,
+      "badge": "Reserved",
+      "badgeClass": "yellow",
+      "image": "",
+      "emoji": "👹",
+      "status": "reserved",
+      "fbPostUrl": ""
+    },
+    {
+      "id": 5,
+      "name": "Mewtwo V Alt",
+      "set": "PSA 10 • 151",
+      "price": 4200,
+      "badge": "Consign",
+      "badgeClass": "green",
+      "image": "",
+      "emoji": "🎴",
+      "status": "in-stock",
+      "fbPostUrl": ""
+    },
+    {
+      "id": 6,
+      "name": "Rayquaza VMAX",
+      "set": "PSA 9 • Evolving",
+      "price": 3800,
+      "badge": "Self",
+      "badgeClass": "orange",
+      "image": "",
+      "emoji": "🐉",
+      "status": "in-stock",
+      "fbPostUrl": ""
+    }
+  ]
+}

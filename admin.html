@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin — Have A Good Deal TCG</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --blue: #1B8FBF;
+  --orange: #F5A06E;
+  --white: #FFFFFF;
+  --off-white: #F5F5F5;
+  --ink: #1A1A1A;
+  --gray: #757575;
+  --gray-light: #E5E5E5;
+  --green: #00C853;
+  --red: #E53935;
+  --yellow: #FFD600;
+  --shadow: 0 0 0 2px var(--blue);
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: 'Inter', 'Kanit', sans-serif;
+  background: var(--off-white);
+  color: var(--ink);
+  line-height: 1.5;
+}
+header {
+  background: var(--ink);
+  color: var(--white);
+  padding: 1.5rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+header h1 {
+  font-family: 'Inter', 'Kanit', sans-serif;
+  font-size: 1.3rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+header a {
+  color: var(--white);
+  font-size: 0.85rem;
+  padding: 8px 16px;
+  border: 2px solid var(--white);
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 600;
+}
+header a:hover { background: var(--white); color: var(--ink); }
+
+.container {
+  max-width: 1200px;
+  margin: 2rem auto;
+  padding: 0 2rem;
+}
+
+.toolbar {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.btn {
+  padding: 12px 24px;
+  border: 2px solid var(--ink);
+  background: var(--white);
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  font-family: 'Inter', 'Kanit', sans-serif;
+  transition: all 0.1s ease;
+}
+.btn:hover { background: var(--ink); color: var(--white); }
+.btn-primary { background: var(--blue); color: var(--white); border-color: var(--blue); }
+.btn-primary:hover { background: var(--orange); border-color: var(--orange); }
+.btn-danger { background: var(--red); color: var(--white); border-color: var(--red); }
+.btn-danger:hover { background: var(--ink); border-color: var(--ink); }
+.btn-green { background: var(--green); color: var(--white); border-color: var(--green); }
+.btn-green:hover { background: var(--ink); border-color: var(--ink); }
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+.stat {
+  background: var(--white);
+  padding: 1.5rem;
+  border: 2px solid var(--ink);
+}
+.stat strong {
+  display: block;
+  font-size: 2rem;
+  color: var(--blue);
+  font-weight: 700;
+}
+.stat span {
+  font-size: 0.8rem;
+  color: var(--gray);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 600;
+}
+
+.products-table {
+  background: var(--white);
+  border: 2px solid var(--ink);
+  overflow: hidden;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+th, td {
+  text-align: left;
+  padding: 1rem;
+  border-bottom: 1px solid var(--gray-light);
+}
+th {
+  background: var(--ink);
+  color: var(--white);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 700;
+}
+tr:last-child td { border-bottom: none; }
+tr:hover { background: var(--off-white); }
+.prod-name { font-weight: 700; color: var(--ink); }
+.prod-set { font-size: 0.8rem; color: var(--gray); }
+.prod-price {
+  font-family: 'Inter', 'Kanit', sans-serif;
+  font-weight: 700;
+  color: var(--blue);
+  font-size: 1.1rem;
+}
+.badge {
+  display: inline-block;
+  padding: 3px 10px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--white);
+  background: var(--ink);
+}
+.badge.orange { background: var(--orange); }
+.badge.green { background: var(--green); }
+.badge.yellow { background: var(--yellow); color: var(--ink); }
+.actions { display: flex; gap: 0.5rem; }
+.btn-sm { padding: 6px 12px; font-size: 0.7rem; }
+
+/* Modal */
+.modal {
+  display: none;
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.6);
+  z-index: 100;
+  align-items: center;
+  justify-content: center;
+}
+.modal.open { display: flex; }
+.modal-content {
+  background: var(--white);
+  border: 2px solid var(--ink);
+  box-shadow: 8px 8px 0 var(--blue);
+  width: 90%;
+  max-width: 600px;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+.modal-header {
+  background: var(--ink);
+  color: var(--white);
+  padding: 1rem 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.modal-header h2 {
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 700;
+}
+.close-btn {
+  background: none;
+  border: none;
+  color: var(--white);
+  font-size: 1.5rem;
+  cursor: pointer;
+  padding: 0;
+  line-height: 1;
+}
+.modal-body { padding: 1.5rem; }
+.form-group { margin-bottom: 1rem; }
+.form-group label {
+  display: block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  color: var(--ink);
+}
+.form-group input, .form-group select, .form-group textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 2px solid var(--gray-light);
+  font-family: 'Inter', 'Kanit', sans-serif;
+  font-size: 0.95rem;
+  background: var(--white);
+}
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+  outline: none;
+  border-color: var(--blue);
+}
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+.modal-footer {
+  padding: 1rem 1.5rem;
+  border-top: 1px solid var(--gray-light);
+  display: flex;
+  gap: 0.5rem;
+  justify-content: flex-end;
+}
+
+.toast {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  background: var(--ink);
+  color: var(--white);
+  padding: 1rem 1.5rem;
+  border: 2px solid var(--green);
+  font-weight: 600;
+  font-size: 0.9rem;
+  z-index: 200;
+  display: none;
+  box-shadow: 4px 4px 0 var(--green);
+}
+.toast.show { display: block; }
+.toast.error { border-color: var(--red); box-shadow: 4px 4px 0 var(--red); }
+
+.empty {
+  text-align: center;
+  padding: 4rem 2rem;
+  color: var(--gray);
+}
+.empty h3 { font-size: 1.2rem; margin-bottom: 0.5rem; }
+</style>
+</head>
+<body>
+<header>
+  <h1>🃏 Have A Good Deal — Admin</h1>
+  <a href="index.html">← ดูเว็บ</a>
+</header>
+
+<div class="container">
+  <!-- Stats -->
+  <div class="stats">
+    <div class="stat">
+      <strong id="stat-total">0</strong>
+      <span>ทั้งหมด</span>
+    </div>
+    <div class="stat">
+      <strong id="stat-stock">0</strong>
+      <span>In Stock</span>
+    </div>
+    <div class="stat">
+      <strong id="stat-reserved">0</strong>
+      <span>Reserved</span>
+    </div>
+    <div class="stat">
+      <strong id="stat-value">฿0</strong>
+      <span>มูลค่ารวม</span>
+    </div>
+  </div>
+
+  <!-- Toolbar -->
+  <div class="toolbar">
+    <button class="btn btn-primary" onclick="openAddModal()">+ เพิ่มสินค้าใหม่</button>
+    <button class="btn" onclick="exportJSON()">📥 Export JSON</button>
+    <button class="btn" onclick="copyJSON()">📋 Copy JSON</button>
+    <button class="btn" onclick="document.getElementById('file-input').click()">📂 Import JSON</button>
+    <input type="file" id="file-input" accept=".json" style="display:none" onchange="importJSON(event)">
+  </div>
+
+  <!-- Products Table -->
+  <div class="products-table">
+    <table id="products-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>สินค้า</th>
+          <th>เกรด/Set</th>
+          <th>ราคา</th>
+          <th>ประเภท</th>
+          <th>สถานะ</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="products-tbody">
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Add/Edit Modal -->
+<div class="modal" id="product-modal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2 id="modal-title">เพิ่มสินค้า</h2>
+      <button class="close-btn" onclick="closeModal()">×</button>
+    </div>
+    <div class="modal-body">
+      <form id="product-form" onsubmit="event.preventDefault(); saveProduct();">
+        <input type="hidden" id="edit-id">
+        <div class="form-group">
+          <label>ชื่อการ์ด *</label>
+          <input type="text" id="name" required placeholder="e.g. Charizard ex">
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>เกรด / Set</label>
+            <input type="text" id="set" placeholder="e.g. PSA 10 • 151 JP">
+          </div>
+          <div class="form-group">
+            <label>ราคา (บาท) *</label>
+            <input type="number" id="price" required min="0" placeholder="8500">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>ประเภท</label>
+            <select id="badge">
+              <option value="Self">Self (ขายเอง)</option>
+              <option value="Consign">Consign (ฝากขาย)</option>
+              <option value="Reserved">Reserved (จองแล้ว)</option>
+              <option value="Sold">Sold (ขายแล้ว)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>สี Badge</label>
+            <select id="badgeClass">
+              <option value="orange">Orange (default)</option>
+              <option value="green">Green (Consign)</option>
+              <option value="yellow">Yellow (Reserved)</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>สถานะ</label>
+            <select id="status">
+              <option value="in-stock">In Stock</option>
+              <option value="reserved">Reserved</option>
+              <option value="sold">Sold</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Emoji (ถ้าไม่มีรูป)</label>
+            <input type="text" id="emoji" placeholder="🃏" maxlength="4">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>URL รูป (Cloudinary / Imgur / ที่ไหนก็ได้)</label>
+          <input type="url" id="image" placeholder="https://res.cloudinary.com/...">
+          <small style="color: var(--gray); font-size: 0.8rem;">ว่างไว้ = ใช้ emoji</small>
+        </div>
+        <div class="form-group">
+          <label>FB Post URL (optional)</label>
+          <input type="url" id="fbPostUrl" placeholder="https://facebook.com/...">
+        </div>
+      </form>
+    </div>
+    <div class="modal-footer">
+      <button class="btn" onclick="closeModal()">ยกเลิก</button>
+      <button class="btn btn-primary" onclick="saveProduct()">💾 Save</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+let products = [];
+
+async function loadProducts() {
+  try {
+    const res = await fetch('products.json');
+    const data = await res.json();
+    products = data.products || [];
+    render();
+  } catch (e) {
+    showToast('โหลด products.json ไม่สำเร็จ — ตรวจสอบว่า serve ผ่าน http ไม่ใช่ file://', true);
+    console.error(e);
+  }
+}
+
+function render() {
+  // stats
+  const total = products.length;
+  const stock = products.filter(p => p.status === 'in-stock').length;
+  const reserved = products.filter(p => p.status === 'reserved').length;
+  const value = products.filter(p => p.status === 'in-stock').reduce((s, p) => s + (p.price || 0), 0);
+  document.getElementById('stat-total').textContent = total;
+  document.getElementById('stat-stock').textContent = stock;
+  document.getElementById('stat-reserved').textContent = reserved;
+  document.getElementById('stat-value').textContent = '฿' + value.toLocaleString();
+
+  // table
+  const tbody = document.getElementById('products-tbody');
+  if (products.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="7" class="empty"><h3>ยังไม่มีสินค้า</h3><p>กด "+ เพิ่มสินค้าใหม่" เริ่มต้น</p></td></tr>';
+    return;
+  }
+  tbody.innerHTML = products.map((p, i) => `
+    <tr>
+      <td>${p.id}</td>
+      <td>
+        <div style="display:flex;align-items:center;gap:0.75rem;">
+          ${p.image
+            ? `<img src="${p.image}" style="width:40px;height:40px;object-fit:cover;border:1px solid var(--gray-light);">`
+            : `<div style="width:40px;height:40px;background:var(--off-white);display:flex;align-items:center;justify-content:center;font-size:1.5rem;border:1px solid var(--gray-light);">${p.emoji || '🃏'}</div>`}
+          <div>
+            <div class="prod-name">${p.name}</div>
+            ${p.fbPostUrl ? `<a href="${p.fbPostUrl}" target="_blank" style="font-size:0.7rem;color:var(--blue);">FB post →</a>` : ''}
+          </div>
+        </div>
+      </td>
+      <td class="prod-set">${p.set || '-'}</td>
+      <td class="prod-price">฿${(p.price || 0).toLocaleString()}</td>
+      <td><span class="badge ${p.badgeClass || ''}">${p.badge || 'Self'}</span></td>
+      <td>${statusLabel(p.status)}</td>
+      <td class="actions">
+        <button class="btn btn-sm" onclick="editProduct(${p.id})">✏️ Edit</button>
+        <button class="btn btn-sm btn-danger" onclick="deleteProduct(${p.id})">🗑️</button>
+      </td>
+    </tr>
+  `).join('');
+}
+
+function statusLabel(s) {
+  return { 'in-stock': '🟢 In Stock', 'reserved': '🟡 Reserved', 'sold': '🔴 Sold' }[s] || s;
+}
+
+function openAddModal() {
+  document.getElementById('edit-id').value = '';
+  document.getElementById('product-form').reset();
+  document.getElementById('modal-title').textContent = 'เพิ่มสินค้า';
+  document.getElementById('product-modal').classList.add('open');
+}
+
+function editProduct(id) {
+  const p = products.find(x => x.id === id);
+  if (!p) return;
+  document.getElementById('edit-id').value = p.id;
+  document.getElementById('name').value = p.name || '';
+  document.getElementById('set').value = p.set || '';
+  document.getElementById('price').value = p.price || 0;
+  document.getElementById('badge').value = p.badge || 'Self';
+  document.getElementById('badgeClass').value = p.badgeClass || 'orange';
+  document.getElementById('status').value = p.status || 'in-stock';
+  document.getElementById('emoji').value = p.emoji || '';
+  document.getElementById('image').value = p.image || '';
+  document.getElementById('fbPostUrl').value = p.fbPostUrl || '';
+  document.getElementById('modal-title').textContent = 'แก้ไขสินค้า #' + p.id;
+  document.getElementById('product-modal').classList.add('open');
+}
+
+function closeModal() {
+  document.getElementById('product-modal').classList.remove('open');
+}
+
+function saveProduct() {
+  const id = document.getElementById('edit-id').value;
+  const data = {
+    name: document.getElementById('name').value.trim(),
+    set: document.getElementById('set').value.trim(),
+    price: parseInt(document.getElementById('price').value) || 0,
+    badge: document.getElementById('badge').value,
+    badgeClass: document.getElementById('badgeClass').value,
+    status: document.getElementById('status').value,
+    emoji: document.getElementById('emoji').value.trim(),
+    image: document.getElementById('image').value.trim(),
+    fbPostUrl: document.getElementById('fbPostUrl').value.trim(),
+  };
+  if (!data.name || !data.price) {
+    showToast('กรอกชื่อ + ราคาให้ครบ', true);
+    return;
+  }
+  if (id) {
+    const i = products.findIndex(p => p.id === parseInt(id));
+    if (i >= 0) products[i] = { ...products[i], ...data };
+  } else {
+    const newId = products.length ? Math.max(...products.map(p => p.id)) + 1 : 1;
+    products.push({ id: newId, ...data });
+  }
+  render();
+  closeModal();
+  showToast('✅ บันทึกแล้ว — กด Copy JSON เพื่ออัปเดต products.json');
+}
+
+function deleteProduct(id) {
+  if (!confirm('ลบสินค้า #' + id + ' ใช่มั้ย?')) return;
+  products = products.filter(p => p.id !== id);
+  render();
+  showToast('🗑️ ลบแล้ว — กด Copy JSON เพื่ออัปเดต');
+}
+
+function exportJSON() {
+  const data = { _comment: "Product List — edit me!", products };
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'products.json';
+  a.click();
+  showToast('📥 Download products.json');
+}
+
+async function copyJSON() {
+  const data = { _comment: "Product List — edit me!", products };
+  const text = JSON.stringify(data, null, 2);
+  try {
+    await navigator.clipboard.writeText(text);
+    showToast('📋 Copy JSON แล้ว — paste ลง products.json แล้ว reload');
+  } catch (e) {
+    showToast('❌ Copy ไม่สำเร็จ — ใช้ Export แทน', true);
+  }
+}
+
+function importJSON(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    try {
+      const data = JSON.parse(e.target.result);
+      products = data.products || [];
+      render();
+      showToast('📂 Import สำเร็จ');
+    } catch (err) {
+      showToast('❌ JSON ไม่ถูกต้อง', true);
+    }
+  };
+  reader.readAsText(file);
+}
+
+function showToast(msg, isError) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = 'toast show' + (isError ? ' error' : '');
+  setTimeout(() => t.className = 'toast', 4000);
+}
+
+loadProducts();
+</script>
+</body>
+</html>
